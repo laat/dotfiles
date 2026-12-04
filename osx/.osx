@@ -19,6 +19,10 @@ defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 # Disable “natural” (Lion-style) scrolling
 defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
 
+# Keyboard: holding a key repeats it instead of opening the accent picker,
+# so hjkl and friends repeat in vim. Takes effect in apps started afterwards.
+defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
+
 # Save screenshots to the desktop
 defaults write com.apple.screencapture location -string "${HOME}/Desktop"
 
