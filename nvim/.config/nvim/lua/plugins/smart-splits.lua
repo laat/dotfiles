@@ -1,6 +1,7 @@
 -- Pane navigation with tmux integration
 return {
   'mrjones2014/smart-splits.nvim',
+  tag = 'v2.1.1-final', -- v3 dropped built-in tmux support; keep in step with .tmux.conf
   lazy = false,
   keys = {
     { '<M-h>', function() require('smart-splits').move_cursor_left()  end, desc = 'Navigate left' },
