@@ -18,6 +18,14 @@ DEFAULT_PACKAGES=(
   opencode
   skills
   galley
+  safehouse
+  osx
+  k8s
+  docker
+  actionlint
+  sesh
+  yt-dlp
+  zed
 )
 
 BASE_PACKAGES=(stow skel)
