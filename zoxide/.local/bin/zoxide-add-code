@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Add every git repo under ~/code (or the dirs given as arguments) to zoxide.
+set -euo pipefail
+
+roots=("$@")
+[[ ${#roots[@]} -eq 0 ]] && roots=("$HOME/code")
+
+count=0
+for root in "${roots[@]}"; do
+  [[ -d $root ]] || { echo "skip: $root is not a directory" >&2; continue; }
+  # A repo is a dir containing .git (a dir, or a file for worktrees/submodules).
+  while IFS= read -r -d '' git; do
+    zoxide add -- "${git%/.git}"
+    count=$((count + 1))
+  done < <(find "$root" -maxdepth 4 \( -name node_modules -o -name .venv \) -prune -o -name .git -print0 -prune)
+done
+
+echo "added $count repos to zoxide"
