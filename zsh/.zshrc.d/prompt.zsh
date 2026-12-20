@@ -43,9 +43,8 @@ function +vi-git-untracked(){
     fi
 }
 
-### git: Show a tree icon (nerd font) before the branch in a linked worktree,
-# such as the ones laatmux makes. In the main worktree the git dir and the
-# common dir are the same directory.
+### git: Show a tree icon (nerd font) before the branch in a linked worktree.
+# In the main worktree the git dir and the common dir are the same directory.
 function +vi-git-worktree(){
     local gitdir common
     gitdir=$(git rev-parse --path-format=absolute --git-dir 2>/dev/null) || return

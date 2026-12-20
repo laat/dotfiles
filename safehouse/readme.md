@@ -20,9 +20,9 @@ dotfiles apply safehouse
 - `.local/bin/safehouse-agent` — safehouse with the grants this setup needs
   (`~/.dotfiles` and any `~/.dotfiles-*` sibling repo read-only for the
   stow symlinks, `~/.local/bin` read-only so
-  hooks find `laatmux`, `~/code` and `~/git` read-write because one session
-  opens PRs in several repos, laatmux and workmux state dirs, the statusline's usage
-  cache, tmux socket, `TMUX`/`TMUX_PANE`, safehouse's `1password` feature so
+  hooks find their tools, `~/code` and `~/git` read-write because one session
+  opens PRs in several repos, the statusline's usage
+  cache, `TMUX`/`TMUX_PANE`, safehouse's `1password` feature so
   `op-ssh-sign` can sign commits, its `shell-init` feature so interactive
   bash can read `~/.bashrc` without an error, its `clipboard` feature for
   `pbcopy`/`pbpaste`, git-tracked `.env` files
@@ -40,7 +40,7 @@ dotfiles apply safehouse
   wrapper sources them after its own grants; they append to `ro`, `rw`
   (colon-separated) and `env_pass` (comma-separated)
 - `.local/bin/{claude,codex,opencode}-safe` — symlinks to it, agent from the name
-- `.config/safehouse/agents.sb` — appended policy: tmux socket allow, the
+- `.config/safehouse/agents.sb` — appended policy: the
   shell startup chain (`~/.shrc`, `~/.shrc.d`, `~/.profile.local` and the
   other `*.local` files) so aliases load inside, read access to
   `/Applications/Google Chrome.app` so `open <url>` from the agent finds the
@@ -83,7 +83,3 @@ dotfiles apply safehouse
 
 Policy files are write-denied inside the sandbox, so edit this package from
 `claude-unsafe`.
-
-laatmux uses the same wrapper through the `cc-safe` agent in
-`tmux/.config/laatmux/config.yaml` (`lms`, `laatmux add --agent cc-safe`, or
-the agent picker in the dashboard).

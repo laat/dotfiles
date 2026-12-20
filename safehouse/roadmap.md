@@ -44,7 +44,7 @@ the env file, never the values.
 
 ## Known gaps, not planned
 
-- No network allowlist. safehouse allows all outbound; workmux's container
-  sandbox (`wm-add -S`) is the answer when that matters.
+- No network allowlist. safehouse allows all outbound; a container sandbox
+  is the answer when that matters.
 - The agent can write git hooks in the shared `.git`, which run on the host
   later. Same answer.

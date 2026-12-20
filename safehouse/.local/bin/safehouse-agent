@@ -3,18 +3,16 @@
 # machine needs on top of safehouse's defaults:
 #
 # - ~/.dotfiles and any ~/.dotfiles-* sibling repo read-only: ~/.gitconfig,
-#   ~/.config/workmux/config.yaml, the skills under ~/.claude/skills and the
-#   rest of the stowed config are symlinks into them, and sandbox-exec
+#   the skills under ~/.claude/skills and the rest of the stowed config are symlinks into them, and sandbox-exec
 #   resolves symlinks before checking the policy, so git fails without it.
 # - ~/code and ~/git read-write: one session often opens PRs in several
 #   repos. Everything else under $HOME stays hidden.
 # - ~/.local/bin read-only: safehouse only lets the sandbox list it and grants
-#   single binaries per agent profile, so `command -v workmux` fails and every
-#   hook in ~/.claude/settings.json dies with "workmux: command not found".
-# - workmux state and cache dirs, the tmux socket (agents.sb) and the TMUX and
-#   TMUX_PANE variables: those hooks call `workmux set-window-status` from
-#   inside the agent, and without these they fail silently and the sidebar,
-#   dashboard and `workmux wait` never update.
+#   single binaries per agent profile, so hooks in ~/.claude/settings.json
+#   that call a tool installed there die with "command not found".
+# - The TMUX and TMUX_PANE variables, so the agent knows it runs in tmux. The
+#   tmux socket stays denied: a sandboxed process that can reach it can run
+#   commands in the host's panes.
 # - .env files git tracks in the workdir's repo are readable. agents.sb denies
 #   every .env so gitignored secrets stay hidden, but a committed .env is
 #   already public to anyone with the repo (typically ports and emulator
@@ -97,8 +95,8 @@ env_pass=TMUX,TMUX_PANE,SAFEHOUSE_AGENT
 
 # ~/.cache/claude-statusline: ~/.claude/statusline.sh caches the Fable usage
 # window there; safehouse only allows listing ~/.cache.
-mkdir -p "$HOME/.local/state/workmux" "$HOME/.cache/workmux" "$HOME/.cache/claude-statusline"
-rw="$HOME/.local/state/workmux:$HOME/.cache/workmux:$HOME/.cache/claude-statusline"
+mkdir -p "$HOME/.cache/claude-statusline"
+rw="$HOME/.cache/claude-statusline"
 # Only dirs that exist on this machine; safehouse warns about missing ones.
 for d in "$HOME/code" "$HOME/git"; do
   [ -d "$d" ] && rw="$rw:$d"

@@ -1,9 +1,5 @@
 ;; Appended to safehouse's generated policy by safehouse-agent. Later rules win.
 
-;; workmux status hooks inside the agent talk to tmux over its socket.
-(allow network-outbound
-    (remote unix-socket (path-regex #"^/private/tmp/tmux-[0-9]+/default$")))
-
 ;; The shell startup chain under the rc files shell-init grants. These are
 ;; stow symlinks into ~/.dotfiles or local files with PATH and prompt setup.
 ;; --add-dirs-ro cannot grant a symlinked file (safehouse resolves it first

@@ -12,8 +12,7 @@ config are readable, the keychain works, and the keys in `~/.ssh`, `~/.aws`
 and the rest of `$HOME` are not visible. Outbound network is not restricted.
 
 **You are probably running inside it right now.** `claude`, `cc`, `codex`,
-`co`, `opencode` and `oc` are aliased to the sandboxed wrappers, and laatmux
-sessions started with `lms` use the `cc-safe` agent. A file or socket that
+`co`, `opencode` and `oc` are aliased to the sandboxed wrappers. A file or socket that
 exists but returns `Operation not permitted` is a sandbox denial, not a
 permissions bug in the project. The bare, unsandboxed binaries are
 `claude-unsafe`, `codex-unsafe` and `opencode-unsafe`, or `ccu`, `cou` and
@@ -33,14 +32,13 @@ Everything is stowed from `~/.dotfiles/safehouse/` (`readme.md` there).
 | `/opt/homebrew/bin/safehouse` | the tool, `brew install eugene1g/safehouse/agent-safehouse` |
 | `~/.local/bin/safehouse-agent` | wrapper adding this machine's grants, each explained in its header comment |
 | `~/.local/bin/{claude,codex,opencode}-safe` | symlinks to it, agent picked from the name |
-| `~/.config/safehouse/agents.sb` | appended rules: tmux socket, shell startup chain, the default browser's bundle, `*.local-secrets` and `.env` denies |
+| `~/.config/safehouse/agents.sb` | appended rules: shell startup chain, the default browser's bundle, `*.local-secrets` and `.env` denies |
 | `~/.config/safehouse/codex.sb` | appended to every sandbox but codex's own: denies writes to codex's config and the files it runs as code |
 | `~/.config/safehouse/playwright.sb` | appended rules for Playwright's Firefox and WebKit: Mach services, one sandbox extension, WebKit's data dirs |
 | `~/.config/safehouse/agent.d/*.sh` | drop-ins from other stow packages; they append to the wrapper's `ro`, `rw` (colon-separated) and `env_pass` (comma-separated) |
 | `~/.config/safehouse/npmrc` | read-only npm token, made on the host by `~/.dotfiles/safehouse/setup/npm-readonly-token` |
 | `~/.profile.local-secrets` | host-only tokens, denied inside. New tokens go here, not in `~/.profile.local` |
 | `~/.shrc.d/99_safehouse.sh` | the aliases, loaded last so they override `00_claude.sh` etc. |
-| `~/.config/laatmux/config.yaml` | `agents.cc-safe`, laatmux's sandboxed claude (personal, not in the repo) |
 | `<repo>/.safehouse` | optional per-repo config, loaded only when the repo is trusted |
 | `~/.config/safehouse/trusted-workdirs` | trusted repos, one path per line |
 
@@ -53,8 +51,8 @@ removing or loosening one.
 |---|---|
 | `~/.dotfiles` and `~/.dotfiles-*` read-only | git and stowed config fail; sandbox-exec checks the symlink target |
 | `~/code` and `~/git` read-write | sibling repos are invisible |
-| `~/.local/bin` read-only | hooks print "laatmux: command not found" |
-| workmux state and cache dirs, tmux socket, `TMUX`/`TMUX_PANE` | workmux status hooks fail silently |
+| `~/.local/bin` read-only | hooks that call a tool installed there print "command not found" |
+| `TMUX`/`TMUX_PANE` passed through, tmux socket still denied | the agent doesn't know it runs in tmux |
 | `~/.cache/claude-statusline` read-write | the status line can't cache; safehouse only lets the sandbox list `~/.cache` |
 | `shell-init` feature plus the startup chain in `agents.sb` | "~/.bashrc: Operation not permitted" at start, host aliases missing |
 | `.env` files git tracks in the workdir's repo | committed `.env` files are unreadable |
