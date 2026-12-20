@@ -136,7 +136,11 @@ When a wake needs no action, end your turn without a message. Never post or say 
   current head already covers it before doing anything.
 - Keep the PR at the size its goal needs. Fix real bugs in the case the PR is for. Decline the
   rest with a written reason and list them as follow-ups: tests nobody needs, guards for cases
-  that do not happen, refactors next to the change.
+  that do not happen, refactors next to the change. If the fixes start making the PR
+  meaningfully bigger, stop and ask the user before going on.
+- Prove each fix before pushing. A throwaway test or a reproduction is proof; commit a test only
+  if it meets the repository's bar for tests it keeps. When declining a request for a test, cite
+  that bar.
 - If the repo commits generated files, regenerate and confirm source and output agree before
   calling a thread handled.
 - One small, focused commit per fix. Run the tests or build that cover the change. Push.

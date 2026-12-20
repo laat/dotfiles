@@ -22,8 +22,9 @@ back when a finding is wrong or outside the intent.
 - Raise the limit to 5 only when the user asks, or when a P1 or P2 is
   still open with evidence and concerns security, auth, permissions,
   data loss or concurrency.
-- End early when a round returns only P3s. Declining a P3, or fixing a
-  comment, doc or formatting, does not need another round.
+- End early when a round returns only P3s. Declining a P3, fixing a
+  comment, doc or formatting, or deleting a low-value test does not need
+  another round.
 - One reviewer per round. Sol must not start its own subagents.
 
 Keep a ledger across rounds, one line per finding: id, severity,
@@ -118,8 +119,11 @@ The change: `git diff <base> -- <paths>`, plus untracked files from
 and its callers, not only the diff.
 
 Report bugs, callers the change breaks, and behaviour that differs from
-the intent. Point out anything added that the intent does not require.
-Ignore style unless it hides a bug.
+the intent. Point out anything added that the intent does not require,
+including low-value or redundant tests (say: delete, trim or fold).
+Ignore style unless it hides a bug. Do not ask for tests of rare cases,
+UI polish or P3s. Ask for a test only when you name the realistic
+regression it would catch and why the existing checks miss it.
 
 Severity:
 P1  the change fails at what the intent says it does.
@@ -144,15 +148,20 @@ Check each finding against the code yourself, and re-grade its
 severity by the definitions in the brief, not by Sol's label.
 
 - It holds: make the smallest fix for the case Sol described. Removing
-  or narrowing code beats adding new machinery. Add one test that fails
-  without the fix when the intent calls for it.
+  or narrowing code beats adding new machinery. Prove the fix with a
+  reproduction, a throwaway test or a run. Commit a test only if it
+  meets the repository's bar for tests it keeps; delete throwaway tests
+  after they pass.
 - It does not hold: dispute it with evidence: `path:line`, a test,
   command output.
 - P3 or out of scope: decline in one line and list it as a follow-up.
+  A bare "add a test" that does not meet that bar is a P3, whatever
+  its label.
 
 Do not agree to a finding just to end the loop. After fixing, rerun the
 checks and `git diff --shortstat <base>`. If the review made the change
-bigger, cut it back before the next round.
+bigger, cut it back before the next round. If it has to stay
+meaningfully bigger, stop and ask the user before going on.
 
 Start another round only when rounds are left and either a P1 or P2 is
 open or behaviour code changed since Sol last approved.

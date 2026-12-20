@@ -73,11 +73,14 @@ screenshot. Use the most direct proof the change allows.
 
 - Bug fix: reproduce the failure, apply the fix, and watch the same reproduction pass.
 - Run the checks the repository's CI runs (tests, lint, typecheck, build) locally first.
-- If the behaviour has no test and the repository has a test setup, add one focused test that
-  fails without the fix.
+- A test that fails before the fix and passes after is proof, but proof is not a permanent test.
+  Delete it before committing unless it meets the repository's bar for tests it keeps (with no
+  stated bar: it guards a realistic regression that types, lint and existing tests miss). Do not
+  add a test for every fix.
 - UI or runtime behaviour: run the app and look at the change (the `run` skill). Green mocked
   tests do not prove what the user sees.
-- Put the proof in the pull request description: what you ran and what it showed.
+- Put the proof in a Verification section of the pull request description: what you ran and what
+  it showed. If no test was kept, write `Tests kept: none` and show the proof instead.
 
 If you cannot prove a change, say so in the description and in the question to the user. Do not
 claim it works.
@@ -111,7 +114,8 @@ anything, use the harness's question tool, so the thread shows that it is waitin
 `AskUserQuestion` in Claude Code, `request_user_input` in Codex, `question` in opencode.
 
 - Ask only when you cannot continue alone: a product decision, missing access, a reviewer who
-  disagrees with the user's stated intent, a failure you cannot fix within the change's scope.
+  disagrees with the user's stated intent, a failure you cannot fix within the change's scope,
+  review fixes that would make the pull request meaningfully bigger than its goal needs.
 - Put all the context in the question: the pull request URL, what blocks you, what you tried, and
   the options, with your recommendation first.
 - If you lack access to something you need, take the safe path: stop and ask. Do not work around

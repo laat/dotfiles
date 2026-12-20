@@ -55,12 +55,15 @@ Each delegate starts with no history, so the brief must stand on its own:
 For a review or feedback, the work is read-only. Tell them so: no edits, commits, pushes, GitHub
 comments or subagents.
 
-For a code review, ask each delegate for a score out of 10 along with its findings.
+For a code review, ask each delegate for a score out of 10 along with its findings. Tell them
+not to deduct points for missing permanent tests on narrow fixes, UI polish or rare cases when
+the change comes with proof, and to point out low-value or redundant tests in the diff.
 
 ## 4. Weigh the answers
 
-Read every answer before acting. Check each finding against the code yourself; a finding is a
-claim until you have seen it hold. Then sum up for the user:
+Check each finding against the code as soon as its answer arrives, while the other members still
+run; a finding is a claim until you have seen it hold. Do not edit files until every member has
+finished the round: they are reading the same checkout. Then sum up for the user:
 
 - findings that hold, and who raised them;
 - where the delegates disagree, with each position in a line or two;
@@ -77,8 +80,10 @@ you answered each finding (fixed, or declined with the reason).
 
 Keep the scope where the user set it. Delegates will suggest extra features, refactors and
 hardening nobody asked for, more of it with every round. Decline those in one line and list them
-as follow-ups. If a delegate keeps holding out on something outside the scope, stop and give the
-user both positions instead of growing the change.
+as follow-ups. Never add tests or helpers only to answer a nit or raise a score once the real
+bugs are fixed. If a delegate keeps holding out on something outside the scope, or the fixes start
+making the change meaningfully bigger, stop and give the user both positions instead of growing
+the change.
 
 ## 6. Report
 
